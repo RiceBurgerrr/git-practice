@@ -1,0 +1,23 @@
+name: Auto Create Issue on Push
+
+on:
+  push:
+    branches: [ "main" ] 
+
+permissions:
+  issues: write 
+
+jobs:
+  create-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create GitHub Issue
+        uses: dacbd/create-issue-action@main
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          title: "New Push: ${{ github.event.head_commit.message }}"
+          body: |
+            새로운 코드가 푸시되었습니다.
+            - **작성자:** ${{ github.actor }}
+            - **커밋 해시:** ${{ github.sha }}
+            - **커밋 메시지:** ${{ github.event.head_commit.message }}

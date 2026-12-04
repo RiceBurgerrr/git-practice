@@ -15,5 +15,5 @@ def final_total(price: int, qty: int, discount: int) -> int:
         raise ValueError("invalid discount")
     amount = subtotal(price, qty)
     amount -= amount * discount // 100
-    shipping = SHIPPING_FEE if 0 < amount < FREE_SHIPPING_THRESHOLD else 0
+    shipping = SHIPPING_FEE if 0 < amount <= FREE_SHIPPING_THRESHOLD else 0
     return amount + shipping

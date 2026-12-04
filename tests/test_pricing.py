@@ -1,4 +1,3 @@
-import os
 import pytest
 
 from orderlab.pricing import final_total, subtotal

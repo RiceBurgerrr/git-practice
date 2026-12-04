@@ -42,17 +42,10 @@ jobs:
           path: coverage.xml
           if-no-files-found: ignore
 
-  deploy:
+  build-pages:
     if: github.event_name == 'push'
     needs: [lint, test]
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -63,5 +56,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./site
+
+  deploy:
+    needs: build-pages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
